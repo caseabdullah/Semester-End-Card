@@ -2,284 +2,350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<title>A Semester to Remember</title>
 
-    <title>Thank You, TAs!</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #c9b2e9, #e8d8f1, #d5c1e9);
+    font-family: "DM Sans", sans-serif;
+    padding: 30px;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(
-                135deg,
-                #E9E4F5,
-                #D5D0EA,
-                #F5EBDD
-            );
-            font-family: "DM Sans", sans-serif;
-            overflow: hidden;
-        }
+/* Card Layout */
 
-        /* Background decoration */
+.card {
+    display: flex;
+    width: 850px;
+    min-height: 570px;
+    perspective: 1500px;
+    filter: drop-shadow(0 25px 30px rgba(35, 25, 55, 0.25));
+}
 
-        body::before,
-        body::after {
-            content: "✦";
-            position: absolute;
-            color: rgba(173, 137, 77, 0.5);
-            font-size: 100px;
-        }
+/* LEFT COVER */
 
-        body::before {
-            top: 10%;
-            left: 12%;
-        }
+.cover {
+    width: 43%;
+    background: #17152f;
+    border: 2px solid #d6ae65;
+    border-radius: 15px 5px 5px 15px;
+    position: relative;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotateY(5deg);
+    transform-origin: right;
+    box-shadow: inset -8px 0 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
 
-        body::after {
-            bottom: 10%;
-            right: 12%;
-        }
+/* Gold inner border */
 
-        /* Card */
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(214, 174, 101, 0.65);
+    border-radius: 9px;
+    pointer-events: none;
+}
 
-        .birthday-card {
-            position: relative;
-            width: 340px;
-            height: 460px;
-            background: #FFFDF8;
-            border-radius: 15px;
-            border: 2px solid #D5B77A;
-            box-shadow: 0 25px 60px rgba(31, 27, 57, 0.2);
-            perspective: 1500px;
-        }
+.cover::after {
+    content: "✦";
+    position: absolute;
+    top: 55px;
+    right: 65px;
+    color: #e9c47d;
+    font-size: 24px;
+}
 
-        /* Inner content */
+.cap {
+    font-size: 65px;
+    margin-bottom: 35px;
+    color: #eac77f;
+}
 
-        .text {
-            height: 100%;
-            padding: 35px 25px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
+.cover h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: 55px;
+    line-height: 1.3;
+    color: #fff1d8;
+    font-weight: 600;
+}
 
-        .tag {
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #A17B3E;
-            font-weight: 700;
-            margin-bottom: 22px;
-        }
+.cover h1 span {
+    color: #e8b65d;
+}
 
-        .title {
-            font-family: "Playfair Display", serif;
-            font-size: 29px;
-            line-height: 1.3;
-            color: #252342;
-            margin-bottom: 20px;
-        }
+.cover-subtitle {
+    margin-top: 35px;
+    color: #e9c47d;
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
 
-        .divider {
-            width: 65px;
-            height: 2px;
-            background: #C5A46D;
-            margin-bottom: 22px;
-        }
+.cover-thanks {
+    margin-top: 65px;
+    font-family: "Dancing Script", cursive;
+    font-size: 30px;
+    color: #e8b65d;
+}
 
-        .cop {
-            font-size: 13px;
-            line-height: 1.9;
-            color: #656274;
-            margin-bottom: 18px;
-        }
+/* RIGHT PAGE */
 
-        .signature {
-            font-family: "Playfair Display", serif;
-            font-size: 19px;
-            font-style: italic;
-            color: #A17B3E;
-            margin-top: 12px;
-        }
+.inside {
+    width: 57%;
+    background: #fff9ed;
+    border: 2px solid #d6ae65;
+    border-radius: 5px 15px 15px 5px;
+    padding: 38px 35px;
+    text-align: center;
+    position: relative;
+    box-shadow: inset 5px 0 15px rgba(0,0,0,0.05);
+}
 
-        /* Cover */
+/* Decorative border */
 
-        .cover-outer {
-            position: absolute;
-            inset: -2px;
-            z-index: 2;
-            border: 2px solid #D5B77A;
-            border-radius: 15px;
-            background: #252342;
-            transform-origin: left center;
-            transform-style: preserve-3d;
-            backface-visibility: hidden;
-            transition: transform 1s ease;
-            overflow: hidden;
-        }
+.inside::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #dfc28c;
+    border-radius: 8px;
+    pointer-events: none;
+}
 
-        .cover-design {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 25px;
-            border: 1px solid #C5A46D;
-            margin: 0;
-            position: relative;
-        }
+.top-text {
+    font-family: "Dancing Script", cursive;
+    font-size: 34px;
+    color: #352747;
+    margin-bottom: 28px;
+}
 
-        .cover-design::before {
-            content: "";
-            position: absolute;
-            inset: 12px;
-            border: 1px solid rgba(213, 183, 122, 0.5);
-            border-radius: 8px;
-            pointer-events: none;
-        }
+.top-text::after {
+    content: "";
+    display: block;
+    width: 180px;
+    height: 2px;
+    background: #d6ae65;
+    margin: 10px auto;
+}
 
-        .cover-icon {
-            font-size: 48px;
-            color: #E5C98F;
-            margin-bottom: 30px;
-        }
+.inside h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    color: #211c3c;
+    margin-bottom: 18px;
+}
 
-        .cover-title {
-            font-family: "Playfair Display", serif;
-            font-size: 35px;
-            line-height: 1.3;
-            color: #FFF9EC;
-            margin-bottom: 15px;
-        }
+.divider {
+    width: 75%;
+    height: 2px;
+    background: #d6ae65;
+    margin: 0 auto 25px;
+}
 
-        .cover-subtitle {
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #D5B77A;
-        }
+.message {
+    color: #332c42;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 18px;
+}
 
-        .cover-bottom {
-            position: absolute;
-            bottom: 45px;
-            color: #D5B77A;
-            font-size: 13px;
-            letter-spacing: 2px;
-        }
+.highlight {
+    background: #ead3e9;
+    padding: 14px;
+    border-radius: 20px;
+    color: #302442;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 20px 0;
+}
 
-        /* Hover animation */
+.signature {
+    font-family: "Dancing Script", cursive;
+    font-size: 32px;
+    color: #49314d;
+    margin-top: 25px;
+}
 
-        .birthday-card:hover .cover-outer {
-            transform: rotateY(-170deg);
-        }
+/* Decorations */
 
-        /* Mobile support */
+.star {
+    position: absolute;
+    color: #d6ae65;
+    font-size: 25px;
+}
 
-        @media (max-width: 450px) {
-            .birthday-card {
-                width: 300px;
-                height: 440px;
-            }
+.star.one {
+    top: 45px;
+    left: 35px;
+}
 
-            .title {
-                font-size: 26px;
-            }
+.star.two {
+    top: 85px;
+    right: 35px;
+}
 
-            .cop {
-                font-size: 12px;
-            }
+.heart {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    font-size: 35px;
+    color: #c79b57;
+}
 
-            .cover-title {
-                font-size: 31px;
-            }
-        }
-    </style>
+.leaf {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 45px;
+    color: #c79b57;
+    transform: rotate(-30deg);
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    body {
+        padding: 20px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 430px;
+        flex-direction: column;
+    }
+
+    .cover,
+    .inside {
+        width: 100%;
+        transform: none;
+    }
+
+    .cover {
+        min-height: 430px;
+        border-radius: 15px 15px 5px 5px;
+    }
+
+    .inside {
+        min-height: 550px;
+        border-radius: 5px 5px 15px 15px;
+    }
+
+    .cover h1 {
+        font-size: 48px;
+    }
+
+    .inside h2 {
+        font-size: 25px;
+    }
+
+    .top-text {
+        font-size: 29px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="birthday-card">
+<div class="card">
 
-        <!-- Inside -->
+    <!-- FRONT COVER -->
 
-        <div class="text">
+    <section class="cover">
 
-            <p class="tag">With Love & Gratitude</p>
+        <div class="cap">🎓</div>
 
-            <h1 class="title">
-                Dear Our Wonderful TAs!
-            </h1>
+        <h1>
+            A Semester<br>
+            <span>to Remember</span>
+        </h1>
 
-            <div class="divider"></div>
+        <p class="cover-subtitle">
+            A Little Appreciation
+        </p>
 
-            <p class="cop">
-                Congratulations on completing a wonderful semester!
+        <p class="cover-thanks">
+            ♡ Thank You ♡
+        </p>
 
-                Thank you for making this journey so memorable with
-                your kindness, support, guidance, and positive energy.
+        <span class="star one">✦</span>
+        <span class="star two">✧</span>
 
-                From the little moments to all the activities we shared,
-                every experience became a beautiful memory.
+    </section>
 
-                We truly appreciate everything you've done for us.
-            </p>
 
-            <p class="cop">
-                Wishing you success, happiness, and countless
-                wonderful moments ahead!
-            </p>
+    <!-- INSIDE PAGE -->
 
-            <p class="signature">
-                With heartfelt gratitude ♡
-            </p>
+    <section class="inside">
 
+        <span class="star one">✦</span>
+        <span class="heart">♡</span>
+
+        <p class="top-text">
+            With Love & Gratitude
+        </p>
+
+        <h2>
+            Dear Our Wonderful TAs!
+        </h2>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            Congratulations on completing a wonderful semester!
+        </p>
+
+        <p class="message">
+            Thank you for making this journey so memorable
+            with your kindness, support, guidance, and
+            positive energy.
+        </p>
+
+        <p class="message">
+            From the little moments to all the activities
+            we shared, every experience became a beautiful
+            memory.
+        </p>
+
+        <p class="message">
+            We truly appreciate everything you've done for us.
+        </p>
+
+        <div class="highlight">
+            Wishing you success, happiness, and countless
+            wonderful moments ahead!
         </div>
 
-        <!-- Front Cover -->
+        <p class="signature">
+            With heartfelt gratitude ♡
+        </p>
 
-        <div class="cover-outer">
+        <span class="leaf">❧</span>
 
-            <div class="cover-design">
+    </section>
 
-                <div class="cover-icon">✦</div>
-
-                <h1 class="cover-title">
-                    A Semester<br>
-                    to Remember
-                </h1>
-
-                <p class="cover-subtitle">
-                    A Little Appreciation
-                </p>
-
-                <p class="cover-bottom">
-                    ✧ THANK YOU ✧
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
+</div>
 
 </body>
 </html>
